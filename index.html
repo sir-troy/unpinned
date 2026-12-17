@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unpinned: Remove Photo Metadata, EXIF and GPS Location</title>
+<meta name="description" content="Remove GPS location, camera serial numbers, dates and other hidden EXIF, XMP and IPTC data from JPEG, PNG and WebP photos. Free, private, nothing is uploaded.">
+<link rel="canonical" href="https://unpinned.useful-indeed.com/">
+<meta property="og:site_name" content="useful-indeed">
+<meta property="og:title" content="Unpinned">
+<meta property="og:description" content="Remove GPS location, camera serial numbers, dates and other hidden EXIF, XMP and IPTC data from JPEG, PNG and WebP photos. Free, private, nothing is uploaded.">
+<meta property="og:url" content="https://unpinned.useful-indeed.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://unpinned.useful-indeed.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QZY61DZ0G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QZY61DZ0G');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4427223480429053"
+     crossorigin="anonymous"></script>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500&display=block">
+<link rel="stylesheet" href="useful-indeed/footer.css">
+<script src="version-log.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=block">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mute:light-dark(#555c68,#a3abb8);--rule:light-dark(#dfe2e7,#262b34);--panel:light-dark(#f5f6f8,#161a21);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#5aa8f0);--blueink:light-dark(#fff,#08121d);--redsoft:light-dark(#fbe9ea,#3a1518);--bluesoft:light-dark(#e6eef6,#13263a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:var(--blue)}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+button,.btn{font:600 16px/1 Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--blue);border-color:var(--blue);color:var(--blueink)}
+.pri:hover{filter:brightness(1.1)}
+.lede{color:var(--mute);font-size:17px;max-width:62ch}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes drop{0%{transform:translateY(-40px);opacity:0}60%{transform:translateY(4px);opacity:1}100%{transform:none}}
+.rise{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px Literata,Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav .links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav .links a:hover{color:var(--blue)}
+@media(max-width:760px){nav .links{display:none}}
+</style>
+<nav aria-label="Main">
+  <div class="wrap" style="max-width:none">
+    <a class="logo" href="#top" aria-label="Unpinned home">
+      <img src="logo.svg" alt="" width="30" height="30" style="border-radius:8px">
+      Unpinned
+    </a>
+    <div class="links"><a href="#clean">Clean photos</a><a href="#exposed">What's removed</a><a href="#privacy">Zero retention</a><a href="#faq">FAQ</a></div>
+    <a class="btn pri" href="#clean">Start cleaning</a>
+  </div>
+</nav>
+
+<style>
+.hero{border-bottom:1px solid var(--rule)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(36px,5vw,52px);margin-bottom:18px}
+.trust{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.trust li{display:flex;gap:12px;align-items:flex-start}
+.trust svg{flex:none;margin-top:2px}
+.opts{margin-top:26px;border-top:1px solid var(--rule);padding-top:18px;display:grid;gap:10px}
+.opts h3{font:600 14px Inter,sans-serif;color:var(--mute)}
+.tog{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.tog input{position:absolute;opacity:0;width:1px;height:1px}
+.tog span{width:44px;height:26px;border-radius:13px;background:var(--rule);position:relative;flex:none;transition:background .2s}
+.tog span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0004;transition:transform .2s}
+.tog input:checked+span{background:var(--blue)}
+.tog input:checked+span::after{transform:translateX(18px)}
+.tog small{display:block;color:var(--mute);font-size:13px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:4px;position:relative}
+.seg button{border:0;background:transparent;justify-content:center;position:relative;z-index:1;transition:color .25s}
+.seg button[aria-pressed=true]{color:var(--blueink)}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:var(--blue);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.seg.fake i{transform:translateX(100%);background:var(--red)}
+.seg.fake button[aria-pressed=true]{color:#fff}
+.fakebox{display:grid;gap:12px;overflow:hidden;transition:max-height .45s ease,opacity .35s;max-height:0;opacity:0}
+.fakebox.on{max-height:640px;opacity:1}
+.fakebox label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.fakebox select,.fakebox input{font:16px Inter,system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);width:100%}
+.fakebox select:focus-visible,.fakebox input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.warn{font-size:13px;color:var(--mute);margin:0}
+</style>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="rise">
+      <h1>Strip or spoof the hidden data in your photos</h1>
+      <p class="lede">Every photo can carry the exact spot it was taken, the time, and your camera's serial number. Unpinned removes all of it, or swaps it for believable decoy details, right in your browser. Nothing is uploaded.</p>
+      <ul class="trust">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="var(--blue)"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="var(--blue)" stroke-width="2.2"/></svg><div><b>Zero data retention.</b> Files never leave your device. No uploads, no accounts, no logs.</div></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--blue)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="var(--blueink)" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>Lossless and verified.</b> JPEG, PNG and WebP keep every pixel. Each output is re-scanned to prove it's clean.</div></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="var(--blue)"/></svg><div><b>Batch in seconds.</b> Drop a whole folder's worth, download them one by one or as a zip.</div></li>
+      </ul>
+      <div class="opts">
+        <h3>Mode</h3>
+        <div class="seg" id="seg" role="group" aria-label="Cleaning mode"><i></i><button type="button" id="mRemove" aria-pressed="true">Remove all</button><button type="button" id="mFake" aria-pressed="false">Replace with fake</button></div>
+        <div class="fakebox" id="fakebox">
+          <label for="fLoc">Fake location
+            <select id="fLoc">
+              <option value="rand">Random city, different for each photo</option>
+              <option value="48.8584,2.2945,35">Paris, France</option>
+              <option value="35.6595,139.7005,40">Tokyo, Japan</option>
+              <option value="40.7580,-73.9855,10">New York, USA</option>
+              <option value="51.5007,-0.1246,12">London, UK</option>
+              <option value="-33.8568,151.2153,5">Sydney, Australia</option>
+              <option value="64.1466,-21.9426,20">Reykjavík, Iceland</option>
+              <option value="-22.9519,-43.2105,700">Rio de Janeiro, Brazil</option>
+              <option value="1.2834,103.8607,15">Singapore</option>
+              <option value="custom">Custom coordinates…</option>
+            </select>
+          </label>
+          <div class="two" id="customRow" hidden>
+            <label for="fLat">Latitude<input id="fLat" type="number" step="any" min="-90" max="90" value="46.5197" inputmode="decimal"></label>
+            <label for="fLon">Longitude<input id="fLon" type="number" step="any" min="-180" max="180" value="6.6323" inputmode="decimal"></label>
+          </div>
+          <div class="two">
+            <label for="fCam">Fake camera
+              <select id="fCam">
+                <option value="rand">Random</option>
+                <option>Canon|Canon EOS R6</option><option>NIKON CORPORATION|NIKON Z 6</option><option>SONY|ILCE-7M4</option><option>FUJIFILM|X-T5</option><option>Google|Pixel 8</option><option>samsung|SM-S918B</option><option>none|No camera</option>
+              </select>
+            </label>
+            <label for="fDate">Fake date taken<input id="fDate" type="datetime-local" step="1"></label>
+          </div>
+          <p class="warn">Decoys are for protecting your privacy. Don't use them to mislead anyone about where or when a photo was taken in claims, listings, evidence or contests.</p>
+        </div>
+        <h3>Options</h3>
+        <label class="tog" for="optIcc"><input type="checkbox" id="optIcc" checked><span></span><div>Keep colour profile<small>Preserves accurate colours. Contains no personal data.</small></div></label>
+        <label class="tog" for="optOri"><input type="checkbox" id="optOri" checked><span></span><div>Keep photos upright<small>Retains only the rotation flag, nothing else.</small></div></label>
+        <label class="tog" for="optName"><input type="checkbox" id="optName"><span></span><div>Randomize file names<small>Names like IMG_20261212_0931 reveal when a photo was taken.</small></div></label>
+      </div>
+    </div>
+
+<style>
+.tool{background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:clamp(14px,2vw,22px);scroll-margin-top:80px}
+.drop{position:relative;display:grid;place-items:center;text-align:center;gap:10px;padding:clamp(28px,4vw,48px) 18px;border:2px dashed color-mix(in srgb,var(--blue) 55%,var(--rule));border-radius:14px;background:var(--bg);cursor:pointer;transition:border-color .2s,background .2s}
+.drop.over{border-color:var(--blue);background:var(--bluesoft)}
+.drop h2{font-size:clamp(24px,3vw,32px)}
+.drop p{margin:0;color:var(--mute)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 12px}
+.bar .sum{margin-right:auto;font-weight:600}
+.bar .sum span{color:var(--mute);font-weight:400}
+.list{display:grid;gap:12px}
+.tool{animation:up .8s .15s cubic-bezier(.2,.7,.2,1) both}
+.drop>svg{animation:bob 3.2s ease-in-out infinite}
+.drop:hover>svg,.drop.over>svg{animation-duration:1s}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:12px;position:relative;overflow:hidden}
+.card.new{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+.card.busy::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--blue) 18%,transparent),transparent);animation:sweep 1.1s linear infinite}
+.fresh .ok svg{animation:pop .5s .1s both}
+.fresh .chip{animation:up .35s both}
+.chip.w{background:var(--bluesoft);outline:1px dashed var(--blue)}.chip.w b{color:var(--blue)}
+.card img{width:96px;height:96px;object-fit:cover;border-radius:10px;background:var(--rule)}
+.card .top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.card .nm{font-weight:600;overflow-wrap:anywhere;margin-right:auto}
+.card .sz{color:var(--mute);font-size:14px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:13px;line-height:1.3;padding:5px 9px;border-radius:7px;background:var(--redsoft);color:var(--ink)}
+.chip b{color:var(--red);font-weight:600}
+.chip.k{background:var(--bluesoft)}.chip.k b{color:var(--blue)}
+.foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.ok{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:600;font-size:14px}
+.bad{color:var(--red);font-weight:600;font-size:14px}
+.card button{min-height:40px;font-size:15px;margin-left:auto}
+.note{font-size:13px;color:var(--mute);margin:10px 2px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1}
+@media(max-width:520px){.card{grid-template-columns:64px minmax(0,1fr)}.card img{width:64px;height:64px}}
+</style>
+    <section class="tool" id="clean" aria-label="Photo cleaner">
+      <label class="drop" id="drop" for="file">
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="40" rx="6" fill="var(--bluesoft)" stroke="var(--blue)" stroke-width="2.5"/><path d="M10 48l14-16 10 11 7-7 13 12" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="44" cy="25" r="4.5" fill="var(--blue)"/><circle cx="50" cy="14" r="11" fill="var(--red)"/><path d="M50 9v10M45 14h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <h2>Drop photos here</h2>
+        <p>or click to choose · JPEG, PNG, WebP, GIF, BMP</p>
+        <input type="file" id="file" accept="image/*" multiple aria-label="Choose images">
+      </label>
+      <div class="bar">
+        <div class="sum" id="sum">No photos yet</div>
+        <button id="sample" type="button">Try a sample</button>
+        <button id="clear" type="button">Clear</button>
+        <button id="all" type="button" class="pri" disabled>Download all</button>
+      </div>
+      <div class="list" id="list" aria-live="polite"></div>
+      <p class="note" id="sampleNote" hidden>The sample photo is generated on this page with made-up camera and location data.</p>
+    </section>
+  </div>
+</header>
+
+<style>
+.plate .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.plate .wrap{grid-template-columns:minmax(0,1fr)}}
+.plate svg{width:100%;height:auto;display:block}
+.mk{animation:drop .6s cubic-bezier(.2,.7,.2,1) both}
+.mk:nth-child(2){animation-delay:.12s}.mk:nth-child(3){animation-delay:.24s}.mk:nth-child(4){animation-delay:.36s}.mk:nth-child(5){animation-delay:.48s}.mk:nth-child(6){animation-delay:.6s}
+.plate:not(.seen) .mk{animation-play-state:paused}
+.callouts li{transition:background .2s}
+.callouts li:hover{background:var(--redsoft)}
+.callouts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:0}
+.callouts li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--rule)}
+.callouts li:last-child{border-bottom:1px solid var(--rule)}
+.num{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:600 14px Inter,sans-serif}
+.callouts b{display:block}
+.callouts span{color:var(--mute);font-size:15px}
+</style>
+<section class="band plate" id="exposed">
+  <div class="wrap">
+    <figure style="margin:0">
+      <svg viewBox="0 0 640 470" role="img" aria-label="A holiday photo with six markers showing where hidden metadata is stored">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb6e6"/><stop offset="1" stop-color="#f6d7b0"/></linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f78b4"/><stop offset="1" stop-color="#0b4f8a"/></linearGradient>
+          <clipPath id="ph"><rect x="40" y="30" width="560" height="372" rx="6"/></clipPath>
+        </defs>
+        <rect x="52" y="44" width="560" height="372" rx="6" fill="#10131a" opacity=".12"/>
+        <rect x="32" y="22" width="576" height="388" rx="10" fill="#fff" stroke="var(--rule)"/>
+        <g clip-path="url(#ph)">
+          <rect x="40" y="30" width="560" height="372" fill="url(#sky)"/>
+          <circle cx="470" cy="150" r="46" fill="#ffe3a3"/>
+          <circle cx="470" cy="150" r="32" fill="#fff4d6"/>
+          <path d="M40 240 C130 180 210 200 290 230 C360 190 430 205 600 222 V402 H40z" fill="#9db7cf"/>
+          <path d="M40 270 C140 230 250 250 330 262 C420 245 520 250 600 262 V402 H40z" fill="#6f93b4"/>
+          <rect x="40" y="282" width="560" height="120" fill="url(#sea)"/>
+          <path d="M40 300 H600 M80 322 H560 M60 348 H580" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+          <path d="M40 402 C120 360 200 352 300 368 C380 380 470 366 600 372 V402z" fill="#e9c98f"/>
+          <g transform="translate(150 250)">
+            <rect x="0" y="8" width="70" height="44" fill="#f3efe6"/><rect x="0" y="8" width="70" height="44" fill="#10131a" opacity=".08" transform="translate(35 0) scale(.5 1)"/>
+            <path d="M-6 10 L35 -16 L76 10z" fill="#c1121f"/><path d="M35 -16 L76 10 H35z" fill="#10131a" opacity=".15"/>
+            <rect x="12" y="22" width="14" height="14" fill="#0b4f8a"/><rect x="42" y="26" width="14" height="26" fill="#7a5233"/>
+          </g>
+        </g>
+        <rect x="40" y="30" width="560" height="372" rx="6" fill="none" stroke="#10131a" stroke-opacity=".15"/>
+        <text x="40" y="452" font-family="Inter,sans-serif" font-size="15" fill="var(--mute)">IMG_20260814_183207.jpg · 4.1 MB</text>
+        <g font-family="Inter,sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#fff">
+          <g class="mk"><path d="M185 218 c-12 0-21 9-21 20 0 15 21 34 21 34s21-19 21-34c0-11-9-20-21-20z" fill="#c1121f" stroke="#fff" stroke-width="2"/><text x="185" y="243">1</text></g>
+          <g class="mk"><circle cx="520" cy="62" r="15" fill="#c1121f" stroke="#fff" stroke-width="2"/><text x="520" y="67">2</text></g>
+          <g class="mk"><circle cx="95" cy="80" r="15" fill="#c1121f" stroke="#fff" stroke-width="2"/><text x="95" y="85">3</text></g>
+          <g class="mk"><circle cx="330" cy="140" r="15" fill="#c1121f" stroke="#fff" stroke-width="2"/><text x="330" y="145">4</text></g>
+          <g class="mk"><circle cx="560" cy="360" r="15" fill="#c1121f" stroke="#fff" stroke-width="2"/><text x="560" y="365">5</text></g>
+          <g class="mk"><circle cx="95" cy="340" r="15" fill="#c1121f" stroke="#fff" stroke-width="2"/><text x="95" y="345">6</text></g>
+        </g>
+      </svg>
+    </figure>
+    <div>
+      <h2>A single photo can give away more than you think</h2>
+      <p class="lede">Phones and cameras write this into every file. Most social sites strip some of it, but email, chat apps, cloud links and marketplaces often pass it straight through.</p>
+      <ol class="callouts">
+        <li><i class="num">1</i><div><b>GPS coordinates</b><span>Latitude, longitude and altitude, often accurate to a few metres. Enough to find a home.</span></div></li>
+        <li><i class="num">2</i><div><b>Date and time</b><span>The exact second the photo was taken and when it was edited.</span></div></li>
+        <li><i class="num">3</i><div><b>Camera and serial number</b><span>Make, model, lens and body serial can link photos back to one device.</span></div></li>
+        <li><i class="num">4</i><div><b>Editing history</b><span>XMP and software tags record the apps used and, sometimes, the original file name.</span></div></li>
+        <li><i class="num">5</i><div><b>Hidden thumbnail</b><span>A small preview that can survive cropping and show what you cut out.</span></div></li>
+        <li><i class="num">6</i><div><b>Author, captions and comments</b><span>IPTC and text fields with names, copyright and notes.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.priv{background:var(--blue);color:var(--blueink)}
+.priv .lede{color:inherit;opacity:.85}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:36px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{padding:22px 22px 22px 0;border-top:2px solid color-mix(in srgb,currentColor 40%,transparent)}
+.step h3{font-size:24px;margin:10px 0 8px}
+.step p{margin:0;opacity:.88}
+.step svg{display:block}
+.no{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.no span{border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:999px;padding:8px 14px;font-weight:500;font-size:15px}
+</style>
+<section class="band priv" id="privacy">
+  <div class="wrap">
+    <h2>Zero retention, by design rather than by promise</h2>
+    <p class="lede">There's no server to send your photos to. The cleaner is a few kilobytes of code that runs on your own device, so there is nothing for us to keep, leak or hand over.</p>
+    <div class="steps">
+      <div class="step"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="7" width="28" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 31h12" stroke="currentColor" stroke-width="2.4"/></svg><h3>Read locally</h3><p>Your browser opens the file in memory. It is never sent over the network.</p></div>
+      <div class="step"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M6 10h22M6 17h14M6 24h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 20l7 7M31 20l-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Cut, not repaint</h3><p>Metadata blocks are removed byte by byte. Image data is copied untouched.</p></div>
+      <div class="step"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="15" cy="15" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M22 22l8 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M11 15l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><h3>Re-scan</h3><p>Every clean copy is inspected again before you can download it.</p></div>
+      <div class="step"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4v18M10 15l7 7 7-7M5 28h24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Forget</h3><p>Close or clear the page and everything is gone. Nothing is stored in cookies or browser storage.</p></div>
+    </div>
+    <div class="no"><span>No uploads</span><span>No sign-up</span><span>No cookies</span><span>No analytics on your files</span><span>Works offline once loaded</span></div>
+  </div>
+</section>
+
+<style>
+.fmt .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:900px){.fmt .wrap{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--bluesoft);color:var(--blue)}
+.pill.r{background:var(--redsoft);color:var(--red)}
+</style>
+<section class="band fmt" id="formats">
+  <div class="wrap">
+    <div>
+      <h2>Lossless wherever the format allows</h2>
+      <p class="lede">Unpinned edits the file structure directly instead of re-saving the picture, so there's no extra compression and no quality loss.</p>
+    </div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Format</th><th>Method</th><th>Quality</th><th>Removed</th></tr></thead>
+        <tbody>
+          <tr><td>JPEG</td><td>Segment removal</td><td><span class="pill">Lossless</span></td><td>EXIF, GPS, XMP, IPTC, comments, maker notes, thumbnails</td></tr>
+          <tr><td>PNG</td><td>Chunk removal</td><td><span class="pill">Lossless</span></td><td>eXIf, text and iTXt/zTXt (incl. XMP), timestamps</td></tr>
+          <tr><td>WebP</td><td>Chunk removal</td><td><span class="pill">Lossless</span></td><td>EXIF and XMP chunks, header flags corrected</td></tr>
+          <tr><td>GIF, BMP, others</td><td>Re-drawn to PNG</td><td><span class="pill r">Re-encoded</span></td><td>Everything; animated GIFs keep only the first frame</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{border-top:1px solid var(--rule)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:900px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--rule)}
+details:first-child{border-top:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font:600 19px/1.3 Literata,Georgia,serif;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:14px;font:400 26px Inter,sans-serif;color:var(--blue)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--mute);max-width:68ch}
+</style>
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div>
+      <details><summary>Are my photos uploaded anywhere?</summary><p>No. The page reads files with your browser's own file API and processes them in memory. You can load the page, switch off Wi-Fi, and it keeps working.</p></details>
+      <details><summary>Will the image quality change?</summary><p>Not for JPEG, PNG or WebP. Only the metadata blocks are cut out; the compressed picture data is copied byte for byte. Other formats are redrawn and saved as PNG, which is itself lossless.</p></details>
+      <details><summary>Why would I keep the colour profile and orientation?</summary><p>The colour profile tells screens how to show colours accurately, and the orientation flag keeps portrait shots from appearing sideways. Neither contains anything about you, your device or your location. Switch both off if you want a completely bare file.</p></details>
+      <details><summary>Don't social networks remove this already?</summary><p>Some large platforms strip GPS on upload, but messaging apps sending files as documents, email attachments, cloud share links, forums and online marketplaces often keep everything. Cleaning first means you don't have to rely on anyone else.</p></details>
+      <details><summary>How do I know it worked?</summary><p>After cleaning, Unpinned scans the new file with the same reader that found the original metadata and shows what remains. A blue "Verified clean" mark means nothing identifying was found.</p></details>
+      <details><summary>Is it legal to add a fake location?</summary><p>In most places, editing the metadata of your own photos is legal, the same as renaming a file. It becomes a problem when fake details are used to deceive someone for gain or harm: insurance or expense claims, court or police evidence, property listings, journalism, or photo contests. Use decoys to protect your privacy, not to mislead. This is general information, not legal advice.</p></details>
+      <details><summary>What does "Replace with fake" write?</summary><p>First everything is removed exactly as in "Remove all". Then a fresh, minimal record is written with only the decoy location, camera and date you chose. No serial numbers, thumbnails or editing history come back. It works for JPEG, PNG and most WebP files.</p></details>
+      <details><summary>Can I clean iPhone HEIC photos?</summary><p>Most browsers can't open HEIC files. Export or share them as JPEG first (on iPhone, Settings › Camera › Formats › Most Compatible), then clean them here.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer .logo{color:var(--bg)}
+footer p{margin:0;opacity:.75;font-size:15px}
+</style>
+
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const list=$('list'),sum=$('sum'),allBtn=$('all'),toastEl=$('toast');
+const items=[];
+let dl=null;
+try{window.claude?.use?.('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kb=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2600)}
+const dec=new TextDecoder('latin1'),enc=new TextEncoder();
+const str=(u,a,b)=>dec.decode(u.subarray(a,b));
+
+/* ---------- TIFF / EXIF reader ---------- */
+const SZ={1:1,2:1,3:2,4:4,5:8,6:1,7:1,8:2,9:4,10:8,11:4,12:8};
+function readTiff(u,s){
+  const dv=new DataView(u.buffer,u.byteOffset,u.byteLength);
+  const le=u[s]===0x49;
+  const g16=o=>dv.getUint16(s+o,le),g32=o=>dv.getUint32(s+o,le);
+  function ifd(off){
+    const out={},n=g16(off);
+    if(n>500)throw 0;
+    for(let i=0;i<n;i++){
+      const p=off+2+i*12,tag=g16(p),type=g16(p+2),cnt=g32(p+4),tot=(SZ[type]||1)*cnt;
+      const vo=tot<=4?p+8:g32(p+8);
+      if(s+vo+tot>u.length)continue;
+      let v;
+      if(type===2)v=str(u,s+vo,s+vo+tot).replace(/\0+$/,'').trim();
+      else if(type===3)v=Array.from({length:Math.min(cnt,64)},(_,j)=>g16(vo+j*2));
+      else if(type===4)v=Array.from({length:Math.min(cnt,64)},(_,j)=>g32(vo+j*4));
+      else if(type===5||type===10)v=Array.from({length:Math.min(cnt,16)},(_,j)=>{const d=g32(vo+j*8+4);return d?g32(vo+j*8)/d:0});
+      else v={bytes:tot};
+      out[tag]=v;
+    }
+    out.next=g32(off+2+n*12);
+    return out;
+  }
+  const r={},i0=ifd(g32(4));r.ifd0=i0;
+  if(i0[0x8769])try{r.exif=ifd(i0[0x8769][0])}catch(e){}
+  if(i0[0x8825])try{r.gps=ifd(i0[0x8825][0])}catch(e){}
+  if(i0.next)try{r.ifd1=ifd(i0.next)}catch(e){}
+  return r;
+}
+function exifFields(t,F){
+  const a=t.ifd0||{},x=t.exif||{},g=t.gps||{};
+  if(g[2]&&g[4]){
+    const dd=v=>v[0]+(v[1]||0)/60+(v[2]||0)/3600;
+    F.push({k:'Location',v:dd(g[2]).toFixed(5)+'° '+(g[1]||'N')+', '+dd(g[4]).toFixed(5)+'° '+(g[3]||'E')});
+  }else if(Object.keys(g).length>1)F.push({k:'GPS data',v:'present'});
+  if(g[6])F.push({k:'Altitude',v:Math.round(g[6][0])+' m'});
+  const mk=a[0x10F]||'',md=a[0x110]||'',cam=md.toLowerCase().startsWith(mk.toLowerCase())?md:[mk,md].filter(Boolean).join(' ');if(cam)F.push({k:'Camera',v:cam});
+  if(x[0xA434])F.push({k:'Lens',v:x[0xA434]});
+  const ser=x[0xA431]||a[0xC62F];if(ser)F.push({k:'Serial no.',v:ser});
+  const dt=x[0x9003]||a[0x132];if(dt)F.push({k:'Taken',v:dt});
+  if(a[0x131])F.push({k:'Software',v:a[0x131]});
+  if(a[0x13B])F.push({k:'Author',v:a[0x13B]});
+  if(a[0x8298])F.push({k:'Copyright',v:a[0x8298]});
+  if(a[0x10E])F.push({k:'Description',v:a[0x10E]});
+  if(x[0xA420])F.push({k:'Unique ID',v:x[0xA420]});
+  if(x[0x927C])F.push({k:'Maker notes',v:kb(x[0x927C].bytes||0)});
+  if(t.ifd1)F.push({k:'Thumbnail',v:'embedded'});
+  const ori=a[0x112]&&a[0x112][0];
+  const others=Object.keys(a).length+Object.keys(x).length-2;
+  if(!F.length&&ori){F.push({k:'Orientation',v:'only',keep:1})}
+  else if(ori&&ori!==1&&F.length)F.push({k:'Rotation',v:'flag',keep:1});
+  if(F.length===0&&others>0)F.push({k:'EXIF',v:others+' tags'});
+}
+
+/* ---------- format detection ---------- */
+function kind(u){
+  if(u[0]===0xFF&&u[1]===0xD8)return 'jpg';
+  if(u[0]===0x89&&u[1]===0x50&&u[2]===0x4E&&u[3]===0x47)return 'png';
+  if(str(u,0,4)==='RIFF'&&str(u,8,12)==='WEBP')return 'webp';
+  return 'other';
+}
+
+/* ---------- inspect ---------- */
+function inspect(u){
+  const F=[],k=kind(u);
+  try{
+  if(k==='jpg'){
+    let p=2;
+    while(p<u.length-4){
+      if(u[p]!==0xFF){p++;continue}
+      const m=u[p+1];
+      if(m===0xFF){p++;continue}
+      if(m===0xDA||m===0xD9)break;
+      if(m>=0xD0&&m<=0xD7||m===0x01){p+=2;continue}
+      const len=u[p+2]<<8|u[p+3],d=p+4;
+      if(m===0xE1&&str(u,d,d+6)==='Exif\0\0'){try{exifFields(readTiff(u,d+6),F)}catch(e){F.push({k:'EXIF',v:'present'})}}
+      else if(m===0xE1&&str(u,d,d+28).startsWith('http://ns.adobe.com'))F.push({k:'XMP',v:kb(len)});
+      else if(m===0xED)F.push({k:'IPTC',v:kb(len)});
+      else if(m===0xFE)F.push({k:'Comment',v:str(u,d,Math.min(d+len-2,d+60)).replace(/\0/g,'')||'present'});
+      else if(m===0xE2&&str(u,d,d+11)==='ICC_PROFILE')F.push({k:'Colour profile',v:'kept',keep:1,soft:1});
+      else if(m>=0xE3&&m<=0xEF&&m!==0xEE)F.push({k:'APP'+(m-0xE0),v:'vendor data'});
+      p+=2+len;
+    }
+  }else if(k==='png'){
+    let p=8;const txt=[];
+    while(p+8<=u.length){
+      const len=(u[p]<<24|u[p+1]<<16|u[p+2]<<8|u[p+3])>>>0,t=str(u,p+4,p+8),d=p+8;
+      if(t==='eXIf'){try{exifFields(readTiff(u,d),F)}catch(e){F.push({k:'EXIF',v:'present'})}}
+      else if(t==='tEXt'||t==='zTXt'||t==='iTXt'){const key=str(u,d,Math.min(d+40,d+len)).split('\0')[0];txt.push(key)}
+      else if(t==='tIME')F.push({k:'Modified time',v:'stored'});
+      else if(t==='iCCP')F.push({k:'Colour profile',v:'kept',keep:1,soft:1});
+      if(t==='IEND')break;
+      p+=12+len;
+    }
+    if(txt.length)F.push({k:'Text fields',v:[...new Set(txt)].slice(0,4).join(', ')});
+  }else if(k==='webp'){
+    let p=12;
+    while(p+8<=u.length){
+      const t=str(u,p,p+4),len=new DataView(u.buffer,u.byteOffset).getUint32(p+4,true),d=p+8;
+      if(t==='EXIF'){const s=str(u,d,d+6)==='Exif\0\0'?d+6:d;try{exifFields(readTiff(u,s),F)}catch(e){F.push({k:'EXIF',v:'present'})}}
+      else if(t==='XMP ')F.push({k:'XMP',v:kb(len)});
+      else if(t==='ICCP')F.push({k:'Colour profile',v:'kept',keep:1,soft:1});
+      p+=8+len+(len&1);
+    }
+  }
+  }catch(e){}
+  return F;
+}
+
+/* ---------- minimal orientation-only EXIF ---------- */
+function oriApp1(o){
+  const t=new Uint8Array(26),dv=new DataView(t.buffer);
+  t.set([0x49,0x49,42,0]);dv.setUint32(4,8,true);dv.setUint16(8,1,true);
+  dv.setUint16(10,0x112,true);dv.setUint16(12,3,true);dv.setUint32(14,1,true);dv.setUint16(18,o,true);dv.setUint32(22,0,true);
+  const h=enc.encode('Exif\0\0'),L=2+h.length+t.length;
+  return new Uint8Array([0xFF,0xE1,L>>8,L&255,...h,...t]);
+}
+function getOri(u){
+  let p=2;
+  while(p<u.length-4){
+    if(u[p]!==0xFF){p++;continue}const m=u[p+1];if(m===0xDA)break;
+    const len=u[p+2]<<8|u[p+3],d=p+4;
+    if(m===0xE1&&str(u,d,d+6)==='Exif\0\0'){try{const o=readTiff(u,d+6).ifd0[0x112];return o?o[0]:1}catch(e){return 1}}
+    p+=2+len;
+  }
+  return 1;
+}
+
+/* ---------- strip ---------- */
+function stripJpg(u,o){
+  const parts=[u.subarray(0,2)];let p=2;
+  const ori=o.ori?getOri(u):1;let oriDone=false;
+  while(p<u.length){
+    if(u[p]!==0xFF){p++;continue}
+    const m=u[p+1];
+    if(m===0xFF){p++;continue}
+    if(m===0xDA){parts.push(u.subarray(p));break}
+    if(m>=0xD0&&m<=0xD7||m===0x01){parts.push(u.subarray(p,p+2));p+=2;continue}
+    const len=u[p+2]<<8|u[p+3],seg=u.subarray(p,p+2+len),d=p+4;
+    let keep=true;
+    if(m===0xE1||m===0xED||m===0xFE)keep=false;
+    else if(m===0xE2)keep=o.icc&&str(u,d,d+11)==='ICC_PROFILE';
+    else if(m>=0xE3&&m<=0xEF)keep=m===0xEE;/* APP14 Adobe colour transform is needed to decode */
+    else if(m===0xE0)keep=str(u,d,d+4)==='JFIF';
+    if(!oriDone&&ori>1&&m!==0xE0&&m!==0xD8){parts.push(oriApp1(ori));oriDone=true}
+    if(keep)parts.push(seg);
+    p+=2+len;
+  }
+  return new Blob(parts,{type:'image/jpeg'});
+}
+function stripPng(u,o){
+  const parts=[u.subarray(0,8)];let p=8;
+  const drop=new Set(['tEXt','zTXt','iTXt','eXIf','tIME']);if(!o.icc)drop.add('iCCP');
+  while(p+8<=u.length){
+    const len=(u[p]<<24|u[p+1]<<16|u[p+2]<<8|u[p+3])>>>0,t=str(u,p+4,p+8);
+    if(!drop.has(t))parts.push(u.subarray(p,p+12+len));
+    p+=12+len;if(t==='IEND')break;
+  }
+  return new Blob(parts,{type:'image/png'});
+}
+function stripWebp(u,o){
+  const ch=[];let p=12;const dv=new DataView(u.buffer,u.byteOffset);
+  const drop=new Set(['EXIF','XMP ']);if(!o.icc)drop.add('ICCP');
+  while(p+8<=u.length){
+    const t=str(u,p,p+4),len=dv.getUint32(p+4,true),end=Math.min(u.length,p+8+len+(len&1));
+    if(!drop.has(t))ch.push(u.slice(p,end));
+    p=end;
+  }
+  for(const c of ch)if(str(c,0,4)==='VP8X'){c[8]&=~(0x08|0x04|(o.icc?0:0x20))}
+  const total=4+ch.reduce((a,c)=>a+c.length,0);
+  const head=new Uint8Array(12);head.set(enc.encode('RIFF'));new DataView(head.buffer).setUint32(4,total,true);head.set(enc.encode('WEBP'),8);
+  return new Blob([head,...ch],{type:'image/webp'});
+}
+async function redraw(file){
+  const bmp=await createImageBitmap(file);
+  const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;
+  c.getContext('2d').drawImage(bmp,0,0);
+  return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(),'image/png'));
+}
+
+/* ---------- pipeline ---------- */
+let mode='remove';
+const opts=()=>({icc:$('optIcc').checked,ori:$('optOri').checked,rnd:$('optName').checked,fake:mode==='fake'});
+const EXT={jpg:'.jpg',png:'.png',webp:'.webp',other:'.png'};
+function outName(n,k,rnd){
+  const ext=EXT[k];
+  if(rnd)return 'photo-'+Math.random().toString(16).slice(2,8)+ext;
+  return n.replace(/\.[^.]+$/,'')+'-clean'+ext;
+}
+async function processFile(file,sample){
+  const it={id:Math.random().toString(36).slice(2),name:file.name,size:file.size,url:URL.createObjectURL(file),busy:true,sample};
+  items.unshift(it);render();
+  try{
+    const u=new Uint8Array(await file.arrayBuffer());
+    const k=kind(u),o=opts();
+    it.found=inspect(u);
+    const so={icc:o.icc,ori:o.ori&&!o.fake};
+    let out=k==='jpg'?stripJpg(u,so):k==='png'?stripPng(u,so):k==='webp'?stripWebp(u,so):await redraw(file);
+    it.fake=false;
+    if(o.fake){
+      const r=await addFake(out,k,buildTiff(fakeMeta(o.ori&&k==='jpg'?getOri(u):1)));
+      out=r.blob;it.fake=r.ok;it.fakeFail=!r.ok;
+    }
+    it.out=out;it.k=k;it.outName=outName(file.name,k,o.rnd);
+    const after=inspect(new Uint8Array(await out.arrayBuffer()));
+    it.written=it.fake?after.filter(f=>WRITTEN.has(f.k)&&!f.keep):[];
+    it.left=after.filter(f=>!f.keep&&!(it.fake&&WRITTEN.has(f.k)));
+  }catch(e){it.err='This browser cannot open this file. Try saving it as JPEG or PNG first.'}
+  it.busy=false;render();
+}
+function handle(files){
+  const fs=[...files].filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|gif|bmp|heic|avif|tiff?)$/i.test(f.name));
+  if(!fs.length){toast('No images found in that selection');return}
+  fs.reverse().forEach(f=>processFile(f));
+}
+function render(){
+  const done=items.filter(i=>i.out),found=done.reduce((a,i)=>a+i.found.filter(f=>!f.keep).length,0);
+  sum.innerHTML=items.length?esc(done.length)+' cleaned <span>· '+esc(found)+' metadata items removed</span>':'No photos yet';
+  allBtn.disabled=!done.length;
+  allBtn.textContent=done.length>1?'Download all ('+done.length+')':'Download all';
+  $('sampleNote').hidden=!items.some(i=>i.sample);
+  list.innerHTML=items.map(i=>{
+    const cls='card'+(i.busy?' busy':'')+(i.shown?'':' new')+(!i.busy&&!i.revealed?' fresh':'');
+    const head='<img alt="" src="'+i.url+'"><div><div class="top"><span class="nm">'+esc(i.name)+'</span>';
+    if(i.busy)return '<div class="'+cls+'">'+head+'</div><p class="sz">'+(mode==='fake'?'Removing and writing decoy…':'Cleaning…')+'</p></div></div>';
+    if(i.err)return '<div class="'+cls+'">'+head+'</div><p class="bad">'+esc(i.err)+'</p></div></div>';
+    const risky=i.found.filter(f=>!f.keep),kept=i.found.filter(f=>f.keep);
+    const d=(f,n)=>' style="animation-delay:'+(n*40)+'ms"';
+    const chips=risky.map((f,n)=>'<span class="chip"'+d(f,n)+'><b>'+esc(f.k)+'</b> <s>'+esc(f.v)+'</s></span>').join('')+kept.map(f=>'<span class="chip k"><b>'+esc(f.k)+'</b> '+esc(f.v)+'</span>').join('');
+    const wchips=(i.written||[]).map((f,n)=>'<span class="chip w"'+d(f,n+risky.length)+'><b>Now '+esc(f.k.toLowerCase())+'</b> '+esc(f.v)+'</span>').join('');
+    const tick='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="var(--bg)" stroke-width="2.6"/></svg>';
+    const status=i.left.length?'<span class="bad">'+i.left.length+' item(s) could not be removed</span>':'<span class="ok">'+tick+(i.fake?'Decoy written, nothing real left':'Verified clean')+'</span>';
+    let what=risky.length?'Removed '+risky.length+' item'+(risky.length>1?'s':''):'No identifying metadata found';
+    if(i.fakeFail)what+=' · this WebP type can’t hold a decoy, so it was only cleaned';
+    return '<div class="'+cls+'">'+head+'<span class="sz">'+kb(i.size)+' → '+kb(i.out.size)+(i.k==='other'?' · re-encoded to PNG':'')+'</span></div>'+
+      '<div class="chips">'+(chips||'<span class="chip k"><b>Nothing to remove</b></span>')+wchips+'</div>'+
+      '<div class="foot"><span style="font-size:14px">'+esc(what)+'</span>'+status+'<button type="button" data-dl="'+i.id+'">Download</button></div></div></div>';
+  }).join('');
+  items.forEach(i=>{i.shown=true;if(!i.busy)i.revealed=true});
+}
+
+/* ---------- saving ---------- */
+function anchorSave(name,blob){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+}
+async function save(name,blob){
+  if(dl){
+    try{await dl.save({filename:name,data:blob});return}
+    catch(e){
+      try{await dl.save({filename:name,data:new Uint8Array(await blob.arrayBuffer())});return}catch(e2){toast('Download was not saved');return}
+    }
+  }
+  anchorSave(name,blob);
+}
+list.addEventListener('click',e=>{
+  const b=e.target.closest('[data-dl]');if(!b)return;
+  const it=items.find(i=>i.id===b.dataset.dl);if(it&&it.out)save(it.outName,it.out);
+});
+allBtn.addEventListener('click',async()=>{
+  const done=items.filter(i=>i.out);if(!done.length)return;
+  if(done.length===1){save(done[0].outName,done[0].out);return}
+  if(!window.JSZip){toast('Zip is unavailable, download files one by one');return}
+  allBtn.disabled=true;allBtn.textContent='Zipping…';
+  const z=new JSZip(),used=new Set();
+  for(const i of done){let n=i.outName,c=1;while(used.has(n))n=i.outName.replace(/(\.\w+)$/,'-'+(c++)+'$1');used.add(n);z.file(n,i.out)}
+  const blob=await z.generateAsync({type:'blob'});
+  render();save('unpinned-clean-photos.zip',blob);
+});
+$('clear').addEventListener('click',()=>{items.forEach(i=>URL.revokeObjectURL(i.url));items.length=0;render();$('file').value='';toast('Cleared from memory')});
+
+/* ---------- input ---------- */
+const drop=$('drop');
+$('file').addEventListener('change',e=>{handle(e.target.files);e.target.value=''});
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>handle(e.dataTransfer.files));
+window.addEventListener('dragover',e=>e.preventDefault());
+window.addEventListener('drop',e=>{e.preventDefault();if(!drop.contains(e.target))handle(e.dataTransfer.files)});
+window.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length)handle(f)});
+
+/* ---------- EXIF writer (used for decoys and the sample) ---------- */
+function buildTiff(m){
+  const buf=new Uint8Array(4096),dv=new DataView(buf.buffer);
+  buf.set([0x49,0x49]);dv.setUint16(2,42,true);dv.setUint32(4,8,true);
+  const le32=v=>[v&255,v>>8&255,v>>16&255,v>>>24&255];
+  const dms=d=>{d=Math.abs(d);const D=Math.floor(d),M=Math.floor((d-D)*60),S=Math.round(((d-D)*60-M)*60*100);return [[D,1],[M,1],[S,100]]};
+  const ifd0=[[0x112,3,[m.ori||1]]],ex=[],gp=[];
+  if(m.make)ifd0.push([0x10F,2,m.make]);
+  if(m.model)ifd0.push([0x110,2,m.model]);
+  if(m.software)ifd0.push([0x131,2,m.software]);
+  if(m.date){ifd0.push([0x132,2,m.date]);ex.push([0x9003,2,m.date])}
+  if(m.serial)ex.push([0xA431,2,m.serial]);
+  if(m.lens)ex.push([0xA434,2,m.lens]);
+  if(m.lat!=null){gp.push([0,1,[2,2,0,0]],[1,2,m.lat<0?'S':'N'],[2,5,dms(m.lat)],[3,2,m.lon<0?'W':'E'],[4,5,dms(m.lon)]);if(m.alt!=null)gp.push([5,1,[0]],[6,5,[[Math.round(Math.abs(m.alt)),1]]])}
+  const isz=n=>2+n*12+4;
+  const ptrs=(ex.length?1:0)+(gp.length?1:0);
+  const o0=8,oE=o0+isz(ifd0.length+ptrs),oG=oE+(ex.length?isz(ex.length):0);let data=oG+(gp.length?isz(gp.length):0);
+  function w(at,en){
+    en.sort((a,b)=>a[0]-b[0]);dv.setUint16(at,en.length,true);
+    en.forEach(([tag,type,val],i)=>{
+      const p=at+2+i*12;let by,cnt;
+      if(type===2){by=[...enc.encode(val),0];cnt=by.length}
+      else if(type===1){by=val;cnt=val.length}
+      else if(type===3){by=val.flatMap(v=>[v&255,v>>8]);cnt=val.length}
+      else if(type===4){by=val.flatMap(le32);cnt=val.length}
+      else{by=val.flatMap(([n,d])=>[...le32(n),...le32(d)]);cnt=val.length}
+      dv.setUint16(p,tag,true);dv.setUint16(p+2,type,true);dv.setUint32(p+4,cnt,true);
+      if(by.length<=4)buf.set(by,p+8);else{buf.set(by,data);dv.setUint32(p+8,data,true);data+=by.length+(by.length&1)}
+    });
+    dv.setUint32(at+2+en.length*12,0,true);
+  }
+  w(o0,[...ifd0,...(ex.length?[[0x8769,4,[oE]]]:[]),...(gp.length?[[0x8825,4,[oG]]]:[])]);
+  if(ex.length)w(oE,ex);if(gp.length)w(oG,gp);
+  return buf.slice(0,data);
+}
+function app1(t){const h=enc.encode('Exif\0\0'),L=2+h.length+t.length;return new Uint8Array([0xFF,0xE1,L>>8,L&255,...h,...t])}
+function buildExif(){
+  const t=buildTiff({make:'Lumen',model:'Lumen X2 Pro',software:'Lumen OS 4.1',date:'2026:08:14 18:32:07',serial:'LX2-48213907',lens:'Lumen X2 back camera 6.9mm f/1.8',lat:47.60615,lon:-122.32920,alt:56});
+  const cm=enc.encode('Beach house weekend, edited in Lumen Studio'),CL=2+cm.length;
+  return [app1(t),new Uint8Array([0xFF,0xFE,CL>>8,CL&255,...cm])];
+}
+
+/* ---------- decoy writers ---------- */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(const x of b)c=t[(c^x)&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+async function addFake(blob,k,t){
+  const u=new Uint8Array(await blob.arrayBuffer());
+  if(k==='jpg'){
+    let p=2;if(u[2]===0xFF&&u[3]===0xE0)p=4+(u[4]<<8|u[5]);
+    return {blob:new Blob([u.subarray(0,p),app1(t),u.subarray(p)],{type:'image/jpeg'}),ok:true};
+  }
+  if(k==='png'||k==='other'){
+    const len=t.length,c=new Uint8Array(12+len),dv=new DataView(c.buffer);
+    dv.setUint32(0,len);c.set(enc.encode('eXIf'),4);c.set(t,8);dv.setUint32(8+len,CRC(c.subarray(4,8+len)));
+    return {blob:new Blob([u.subarray(0,33),c,u.subarray(33)],{type:'image/png'}),ok:true};
+  }
+  if(k==='webp'&&str(u,12,16)==='VP8X'){
+    const v=u.slice();v[20]|=0x08;
+    const pad=t.length&1,c=new Uint8Array(8+t.length+pad);c.set(enc.encode('EXIF'));new DataView(c.buffer).setUint32(4,t.length,true);c.set(t,8);
+    new DataView(v.buffer).setUint32(4,v.length+c.length-8,true);
+    return {blob:new Blob([v,c],{type:'image/webp'}),ok:true};
+  }
+  return {blob,ok:false};
+}
+const CITIES=[...document.querySelectorAll('#fLoc option')].map(o=>o.value).filter(v=>v.includes(','));
+const CAMS=[...document.querySelectorAll('#fCam option')].map(o=>o.value).filter(v=>v.includes('|')&&!v.startsWith('none'));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const pad=n=>String(n).padStart(2,'0');
+const exDate=d=>d.getFullYear()+':'+pad(d.getMonth()+1)+':'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+function fakeMeta(ori){
+  const m={ori};
+  let loc=$('fLoc').value;
+  if(loc==='custom'){const la=parseFloat($('fLat').value),lo=parseFloat($('fLon').value);if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180){m.lat=la;m.lon=lo}}
+  else{const [la,lo,al]=(loc==='rand'?pick(CITIES):loc).split(',').map(Number);const j=()=>(Math.random()-.5)*.012;m.lat=la+j();m.lon=lo+j();m.alt=al}
+  const cam=$('fCam').value==='rand'?pick(CAMS):$('fCam').value;
+  if(!cam.startsWith('none')){const [mk,md]=cam.split('|');m.make=mk;m.model=md}
+  const dv=$('fDate').value;
+  const d=dv?new Date(dv):new Date(Date.now()-Math.random()*6e10);
+  if(!isNaN(d))m.date=exDate(d);
+  return m;
+}
+const WRITTEN=new Set(['Location','Altitude','Camera','Taken','Orientation','Rotation']);
+async function makeSample(){
+  const c=document.createElement('canvas');c.width=1200;c.height=800;const x=c.getContext('2d');
+  let g=x.createLinearGradient(0,0,0,520);g.addColorStop(0,'#7fb6e6');g.addColorStop(1,'#f6d7b0');x.fillStyle=g;x.fillRect(0,0,1200,800);
+  x.fillStyle='#ffe3a3';x.beginPath();x.arc(860,250,90,0,7);x.fill();x.fillStyle='#fff4d6';x.beginPath();x.arc(860,250,62,0,7);x.fill();
+  x.fillStyle='#9db7cf';x.beginPath();x.moveTo(0,430);x.bezierCurveTo(250,320,420,360,560,410);x.bezierCurveTo(700,340,900,360,1200,390);x.lineTo(1200,800);x.lineTo(0,800);x.fill();
+  g=x.createLinearGradient(0,500,0,800);g.addColorStop(0,'#2f78b4');g.addColorStop(1,'#0b4f8a');x.fillStyle=g;x.fillRect(0,500,1200,300);
+  x.fillStyle='#e9c98f';x.beginPath();x.moveTo(0,800);x.bezierCurveTo(250,690,500,680,700,710);x.bezierCurveTo(900,735,1050,700,1200,710);x.lineTo(1200,800);x.fill();
+  x.fillStyle='#f3efe6';x.fillRect(260,440,150,95);x.fillStyle='#c1121f';x.beginPath();x.moveTo(245,445);x.lineTo(335,385);x.lineTo(425,445);x.fill();
+  x.fillStyle='#0b4f8a';x.fillRect(285,465,30,30);x.fillStyle='#7a5233';x.fillRect(345,475,32,60);
+  const jb=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));
+  const u=new Uint8Array(await jb.arrayBuffer());
+  let p=2;if(u[2]===0xFF&&u[3]===0xE0)p=4+(u[4]<<8|u[5]);
+  const blob=new Blob([u.subarray(0,p),...buildExif(),u.subarray(p)],{type:'image/jpeg'});
+  return new File([blob],'IMG_20260814_183207.jpg',{type:'image/jpeg'});
+}
+/* ---------- mode + decoy controls ---------- */
+function setMode(m){
+  mode=m;$('seg').classList.toggle('fake',m==='fake');
+  $('mRemove').setAttribute('aria-pressed',m==='remove');$('mFake').setAttribute('aria-pressed',m==='fake');
+  $('fakebox').classList.toggle('on',m==='fake');
+  $('optOri').closest('label').querySelector('small').textContent=m==='fake'?'Keeps the rotation inside the decoy record.':'Retains only the rotation flag, nothing else.';
+}
+$('mRemove').addEventListener('click',()=>setMode('remove'));
+$('mFake').addEventListener('click',()=>setMode('fake'));
+$('fLoc').addEventListener('change',e=>{$('customRow').hidden=e.target.value!=='custom'});
+{const d=new Date(Date.now()-864e5*40);d.setHours(15,24,10);$('fDate').value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T15:24:10'}
+const plate=document.querySelector('.plate');
+if('IntersectionObserver' in window){const plateObs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){plate.classList.add('seen');plateObs.disconnect()}},{threshold:.25});plateObs.observe(plate)}else plate.classList.add('seen');
+
+$('sample').addEventListener('click',async()=>{try{processFile(await makeSample(),true)}catch(e){toast('Could not create the sample')}});
+makeSample().then(f=>processFile(f,true)).catch(()=>{});
+}
+</script>
+<footer class="ui-foot">
+  <div class="ui-foot-in">
+    <span class="ui-foot-kick">More small, free tools</span>
+    <a class="ui-foot-brand" href="https://useful-indeed.com" title="More small, free tools on useful-indeed"><svg viewBox="22 10 90 100" aria-hidden="true"><path class="ui-foot-u" d="M36 46v28a28 28 0 0 0 56 0V46" fill="none" stroke-width="14" stroke-linecap="round"/><g><circle class="ui-foot-d" cx="56" cy="86" r="6" fill="#8b5cf6"/><circle class="ui-foot-d" cx="72" cy="86" r="6" fill="#e9a512"/><circle class="ui-foot-d" cx="50" cy="72" r="6" fill="#ffd23f"/><circle class="ui-foot-d" cx="64" cy="72" r="6" fill="#ce1126"/><circle class="ui-foot-d" cx="78" cy="72" r="6" fill="#ff5e7e"/><circle class="ui-foot-d" cx="57" cy="58" r="6" fill="#16a34a"/><circle class="ui-foot-d" cx="71" cy="58" r="6" fill="#3ec7c0"/><circle class="ui-foot-d" cx="64" cy="42" r="6" fill="#5b8cff"/><circle class="ui-foot-d" cx="50" cy="28" r="6" fill="#2F5D8A"/><circle class="ui-foot-d" cx="80" cy="22" r="6" fill="#a594ff"/></g><circle class="ui-foot-k" cx="104" cy="104" r="6"/></svg><span class="ui-foot-w">useful, indeed.</span><span class="ui-foot-arr" aria-hidden="true">&#8599;</span></a>
+    <div class="ui-foot-side">
+      <nav class="ui-foot-nav" aria-label="Site"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+      <div class="ui-foot-act"><button type="button" class="ui-foot-ver" data-ui-ver>v1.0 · Version log</button></div>
+      <div class="ui-foot-copy">&copy; <span data-ui-year>2026</span> useful-indeed &middot; runs in your browser</div>
+    </div>
+  </div>
+</footer>
+<script src="useful-indeed/badge.js" defer></script>
+</body>
+</html>

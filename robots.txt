@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://unpinned.useful-indeed.com/sitemap.xml
